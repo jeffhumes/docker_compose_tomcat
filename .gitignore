@@ -1,0 +1,16 @@
+logs/*
+nginx/logs/access*
+nginx/logs/error*
+tomcat/logs/catalina*
+tomcat/logs/localhos*
+tomcat/logs/manager*
+tomcat/webapps
+persist/jenkins/*
+!persist/jenkins/do-not-delete
+!/nginx/do-not-delete
+!/nginx/etc/nginx/sites-enabled/do-not-delete
+!/nginx/logs/do-not-delete
+!/tomcat/certs/do-not-delete
+!/tomcat/conf/Catalina/do-not-delete
+!/tomcat/logs/do-not-delete
+!/persist/jenkins/do-not-delete

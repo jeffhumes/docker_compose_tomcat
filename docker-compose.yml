@@ -1,24 +1,11 @@
 services:
-  nginx:
-    image: artifactory.itg.ti.com/docker-public/nginx:latest
-    container_name: webserver
-    user: ${UID}
-    ports:
-      - 80:80
-      - 443:443
-    volumes:
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/nginx/etc/nginx
-        target: /etc/nginx 
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/nginx/logs
-        target: /var/log/nginx
-
-
   tomcat:
-    image: artifactory.itg.ti.com/docker-public/tomcat:11.0.12-jdk25-temurin-jammy
-    container_name: busapps_docker_tomcat
-    user: ${UID}
+    #image: tomcat:11.0.12-jdk25-temurin-jammy
+    build:
+     context: .
+     dockerfile: buildfiles/dockerfile_tomcat
+    container_name: docker_tomcat
+#    user: ${UID}
     ports:
       - 8080:8080
       - 8443:8443
@@ -27,47 +14,52 @@ services:
         source: /etc/localtime
         target: /etc/localtime
       - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/scripts/catalina.sh
-        target: /usr/local/tomcat/bin/catalina.sh
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/server.xml
-        target: /usr/local/tomcat/conf/server.xml
+        source: ${DOCKER_BASE_PATH}/tomcat/conf/tomcat_context.xml
+        target: /usr/local/tomcat/conf/context.xml
       - type: bind
         source: ${DOCKER_BASE_PATH}/tomcat/conf/tomcat-users.xml
         target: /usr/local/tomcat/conf/tomcat-users.xml
       - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/context.xml
-        target: /usr/local/tomcat/conf/context.xml
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/Catalina
-        target: /usr/local/tomcat/conf/Catalina/
+        source: ${DOCKER_BASE_PATH}/tomcat/conf/tomcat-users.xsd
+        target: /usr/local/tomcat/conf/tomcat-users.xsd
       - type: bind
         source: ${DOCKER_BASE_PATH}/tomcat/webapps
         target: /usr/local/tomcat/webapps
       - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/manager-context.xml
+        source: ${DOCKER_BASE_PATH}/tomcat/conf/manager_context.xml
         target: /usr/local/tomcat/webapps/manager/META-INF/context.xml
       - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/manager-web.xml
+        source: ${DOCKER_BASE_PATH}/tomcat/conf/manager_web.xml
         target: /usr/local/tomcat/webapps/manager/WEB-INF/web.xml
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/maven-settings.xml
-        target: /usr/local/tomcat/.m2/settings.xml
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/conf/user_catalina_opts
-        target: /usr/local/tomcat/user_catalina_opts
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/properties
-        target: /usr/local/tomcat/properties
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/tomcat/certs
-        target: /usr/local/tomcat/certs
       - type: bind
         source: ${DOCKER_BASE_PATH}/tomcat/logs
         target: /usr/local/tomcat/logs
-      - type: bind
-        source: ${DOCKER_BASE_PATH}/persist/jenkins
-        target: /usr/local/tomcat/jenkins
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/scripts/catalina.sh
+#        target: /usr/local/tomcat/bin/catalina.sh
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/conf/server.xml
+#        target: /usr/local/tomcat/conf/server.xml
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/conf/Catalina
+#        target: /usr/local/tomcat/conf/Catalina/
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/conf/maven-settings.xml
+#        target: /usr/local/tomcat/.m2/settings.xml
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/conf/user_catalina_opts
+#        target: /usr/local/tomcat/user_catalina_opts
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/properties
+#        target: /usr/local/tomcat/properties
+#      - type: bind
+#        source: ${DOCKER_BASE_PATH}/tomcat/certs
+#        target: /usr/local/tomcat/certs
 #      - type: bind
 #        source: ${DOCKER_BASE_PATH}/persist/jenkins
 #        target: /usr/local/tomcat/jenkins
+      - type: bind
+        source: /home/jeffhumes/persist/jenkins
+        target: /usr/local/tomcat/jenkins
+    environment:
+      - JENKINS_HOME=${JENKINS_HOME}

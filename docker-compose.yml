@@ -1,14 +1,15 @@
 services:
   tomcat:
-    #image: tomcat:11.0.12-jdk25-temurin-jammy
     build:
-     context: .
-     dockerfile: buildfiles/dockerfile_tomcat
+      context: .
+      dockerfile: buildfiles/dockerfile_tomcat
     container_name: docker_tomcat
-#    user: ${UID}
     ports:
       - 8080:8080
       - 8443:8443
+    environment:
+      - JENKINS_HOME=${JENKINS_HOME}
+      - HUDSON_HOME=${JENKINS_HOME}
     volumes:
       - type: bind
         source: /etc/localtime
@@ -34,32 +35,9 @@ services:
       - type: bind
         source: ${DOCKER_BASE_PATH}/tomcat/logs
         target: /usr/local/tomcat/logs
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/scripts/catalina.sh
-#        target: /usr/local/tomcat/bin/catalina.sh
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/conf/server.xml
-#        target: /usr/local/tomcat/conf/server.xml
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/conf/Catalina
-#        target: /usr/local/tomcat/conf/Catalina/
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/conf/maven-settings.xml
-#        target: /usr/local/tomcat/.m2/settings.xml
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/conf/user_catalina_opts
-#        target: /usr/local/tomcat/user_catalina_opts
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/properties
-#        target: /usr/local/tomcat/properties
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/tomcat/certs
-#        target: /usr/local/tomcat/certs
-#      - type: bind
-#        source: ${DOCKER_BASE_PATH}/persist/jenkins
-#        target: /usr/local/tomcat/jenkins
       - type: bind
-        source: /home/jeffhumes/persist/jenkins
-        target: /usr/local/tomcat/jenkins
-    environment:
-      - JENKINS_HOME=${JENKINS_HOME}
+        source: ${DOCKER_BASE_PATH}/tomcat/misc
+        target: /usr/local/tomcat/misc
+      - jenkins_data_volume:/usr/local/tomcat/jenkins
+volumes:
+  jenkins_data_volume:  

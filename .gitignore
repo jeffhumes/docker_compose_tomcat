@@ -6,6 +6,7 @@ tomcat/logs/localhos*
 tomcat/logs/manager*
 tomcat/webapps
 persist/jenkins/*
+*.tar
 !persist/jenkins/do-not-delete
 !/nginx/do-not-delete
 !/nginx/etc/nginx/sites-enabled/do-not-delete
